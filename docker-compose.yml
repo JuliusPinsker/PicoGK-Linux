@@ -1,0 +1,19 @@
+services:
+  picogk:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: picogk-linux
+    volumes:
+      # Mount your project root here
+      - ..:/workspace
+      - /tmp/.X11-unix:/tmp/.X11-unix
+    environment:
+      - DISPLAY=${DISPLAY}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
